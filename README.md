@@ -143,9 +143,15 @@ server {
 ```
  
 ```bash
-# Enable site and reload Nginx
+# Create the symlink for your custom site (if not already present)
 sudo ln -sf /etc/nginx/sites-available/ec2-static /etc/nginx/sites-enabled/ec2-static
+
+# Remove the default site symlink
+sudo rm /etc/nginx/sites-enabled/default
+
+# Test and reload Nginx
 sudo nginx -t
+
 sudo systemctl reload nginx
 ```
  
